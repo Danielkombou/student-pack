@@ -1,6 +1,5 @@
 # Unpack
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 
 Unpack helps students get the most value from the GitHub Student Developer Pack.
 
