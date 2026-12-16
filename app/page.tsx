@@ -43,14 +43,14 @@ function DashboardPreview() {
   return (
     <div
       aria-hidden="true"
-      className="mt-16 overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-[0_24px_70px_-30px_rgba(0,0,0,0.18)] dark:border-white/10 dark:bg-[#08090a] dark:shadow-[0_24px_70px_-30px_rgba(0,0,0,0.45)] sm:mt-20"
+      className="mt-16 overflow-hidden rounded-lg border border-neutral-200 bg-white text-left shadow-[0_24px_70px_-30px_rgba(0,0,0,0.18)] dark:border-white/10 dark:bg-[#08090a] dark:shadow-[0_24px_70px_-30px_rgba(0,0,0,0.45)] sm:mt-20"
     >
       <div className="flex items-center justify-between border-b border-neutral-200 px-4 dark:border-white/[0.06] py-3 sm:px-6">
         <div className="flex items-center gap-2 text-xs font-semibold text-neutral-900 sm:text-sm dark:text-white">
           <UnpackLogo className="size-5" />
           Unpack
         </div>
-        <span className="rounded-full border border-neutral-200 px-2.5 py-0.5 text-[11px] text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+        <span className="rounded-lg border border-neutral-200 px-2.5 py-0.5 text-[11px] text-neutral-500 dark:border-white/10 dark:text-neutral-400">
           Sign out
         </span>
       </div>
@@ -100,7 +100,7 @@ function DashboardPreview() {
               {previewOffers.map((o) => (
                 <div
                   key={o.name}
-                  className="rounded-xl border border-neutral-200 bg-[#fbfbfb] p-4 dark:border-white/[0.07] dark:bg-white/[0.02] sm:p-5"
+                  className="rounded-lg border border-neutral-200 bg-[#fbfbfb] p-4 dark:border-white/[0.07] dark:bg-white/[0.02] sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -113,7 +113,7 @@ function DashboardPreview() {
                       </div>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] ${
+                      className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] ${
                         o.claimed
                           ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                           : "border border-neutral-200 text-neutral-500 dark:border-white/10 dark:text-neutral-400"
@@ -150,7 +150,7 @@ export default function Home() {
           </a>
           <Link
             href="/login"
-            className="rounded-full bg-neutral-900 px-4 py-1.5 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+            className="rounded-lg bg-neutral-900 px-4 py-1.5 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
           >
             Sign in
           </Link>
@@ -161,9 +161,6 @@ export default function Home() {
       <main className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24">
           <RevealGroup>
-            <RevealItem as="p" className="mb-6 inline-flex rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-neutral-400">
-              Built for students with the GitHub Student Developer Pack
-            </RevealItem>
             <RevealItem as="h1" className="max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
               Every student offer you&apos;re eligible for, in one calm place.
             </RevealItem>
@@ -174,14 +171,14 @@ export default function Home() {
             <RevealItem className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+                className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
               >
                 <GitHubIcon className="size-4" />
                 Connect GitHub
               </Link>
               <a
                 href="#features"
-                className="rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-300 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25"
+                className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-300 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25"
               >
                 See how it works
               </a>

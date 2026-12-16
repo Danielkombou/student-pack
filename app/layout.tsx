@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeShortcut } from "@/components/theme-shortcut";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
@@ -33,12 +34,13 @@ export const metadata: Metadata = {
     "Connect GitHub and see the student developer offers you're eligible for, with a simple way to track what you've claimed.",
 };
 
-// Runs before paint so the stored theme mode is applied without a flash of the
-// wrong theme. The stored mode is "light", "dark" or "system"; "system" and a
-// missing (or unknown) value follow the operating system preference. Also
-// records the mode on <html data-theme-mode> so the theme menu icon is right
-// before hydration.
-const themeScript = `(function(){try{var m=localStorage.getItem("unpack-theme");if(m!=="light"&&m!=="dark"){m="system"}var t=m==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;var d=document.documentElement;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;d.dataset.themeMode=m}catch(e){}})();`;
+// Runs before paint so the stored theme is applied without a flash of the
+// wrong theme. The stored theme is "light" or "dark". An older "system" value,
+// or a missing (or unknown) value, falls back to the current resolved
+// appearance (the operating system preference), otherwise light, and is saved
+// as that theme. Also records the theme on <html data-theme-mode> so the theme
+// menu icon is right before hydration.
+const themeScript = `(function(){var d=document.documentElement;var t="light";try{var m=localStorage.getItem("unpack-theme");if(m==="light"||m==="dark"){t=m}else{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";try{localStorage.setItem("unpack-theme",t)}catch(e){}}}catch(e){}d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;d.dataset.themeMode=t})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-neutral-900 dark:bg-[#08090a] dark:text-neutral-200">
+        <ThemeShortcut />
         {children}
       </body>
     </html>

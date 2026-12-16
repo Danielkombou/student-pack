@@ -3,15 +3,13 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { animate } from "framer-motion";
 
-type Theme = "light" | "dark";
-export type ThemeMode = "system" | Theme;
+export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "unpack-theme";
 
-const MODES: { mode: ThemeMode; label: string }[] = [
-  { mode: "system", label: "System" },
-  { mode: "light", label: "Light" },
-  { mode: "dark", label: "Dark" },
+const THEMES: { theme: Theme; label: string }[] = [
+  { theme: "light", label: "Light" },
+  { theme: "dark", label: "Dark" },
 ];
 
 const WIPE_DURATION = 0.9; // seconds
@@ -25,55 +23,36 @@ type ViewTransitionDocument = Document & {
   };
 };
 
-const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
-
-// The saved mode. "system" and a missing or unknown value mean system.
-function storedMode(): ThemeMode {
-  try {
-    const m = localStorage.getItem(THEME_STORAGE_KEY);
-    if (m === "light" || m === "dark") return m;
-  } catch {
-    // Storage can be unavailable (private mode, blocked cookies).
-  }
-  return "system";
-}
-
-function resolveTheme(mode: ThemeMode): Theme {
-  if (mode === "system") return darkQuery().matches ? "dark" : "light";
-  return mode;
-}
-
 function currentTheme(): Theme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-// Applies a mode: stores it, records it on <html> for the menu icon, and sets
-// the resolved light/dark theme on the page.
-function applyMode(mode: ThemeMode) {
+// Applies a theme: stores it, records it on <html> for the menu icon, and sets
+// it on the page.
+function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  const theme = resolveTheme(mode);
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
-  root.dataset.themeMode = mode;
+  root.dataset.themeMode = theme;
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, mode);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Storage can be unavailable; the theme still applies for this page view.
   }
 }
 
-// Switches to a mode with a soft diagonal wipe when the resolved theme changes:
-// the new theme is revealed from the top-left corner toward the bottom-right
-// corner. Uses the View Transitions API for the before/after snapshots and
-// Framer Motion to drive the wipe progress (--theme-wipe) with smooth easing.
-// Reduced motion gets a short fade. If the resolved theme stays the same, the
-// mode is applied without animation.
-async function switchMode(mode: ThemeMode) {
+// Switches to a theme with a soft diagonal wipe when it differs from the one
+// on the page: the new theme is revealed from the top-left corner toward the
+// bottom-right corner. Uses the View Transitions API for the before/after
+// snapshots and Framer Motion to drive the wipe progress (--theme-wipe) with
+// smooth easing. Reduced motion gets a short fade. Switching to the theme
+// already shown applies it without animation.
+async function switchTheme(theme: Theme) {
   const root = document.documentElement;
   const doc = document as ViewTransitionDocument;
 
-  if (resolveTheme(mode) === currentTheme() || !doc.startViewTransition) {
-    applyMode(mode);
+  if (theme === currentTheme() || !doc.startViewTransition) {
+    applyTheme(theme);
     return;
   }
 
@@ -82,7 +61,7 @@ async function switchMode(mode: ThemeMode) {
   root.dataset.themeTransition = transitionMode;
   root.style.setProperty("--theme-wipe", "0");
 
-  const transition = doc.startViewTransition(() => applyMode(mode));
+  const transition = doc.startViewTransition(() => applyTheme(theme));
 
   try {
     await transition.ready;
@@ -100,15 +79,26 @@ async function switchMode(mode: ThemeMode) {
   }
 }
 
-// Runs theme changes one at a time so quick selections or OS changes during a
-// wipe don't overlap.
+// Runs theme changes one at a time so quick selections during a wipe don't
+// overlap.
 let queue: Promise<void> = Promise.resolve();
 function enqueue(task: () => Promise<void>) {
   queue = queue.then(task, task);
   return queue;
 }
 
-function ModeIcon({ mode }: { mode: ThemeMode }) {
+// Switches to the other theme (light <-> dark) with the same wipe as the menu.
+// Used by the D keyboard shortcut (components/theme-shortcut.tsx).
+export function toggleTheme() {
+  return enqueue(() => {
+    // Base the next theme on what is on the page right now, after any queued
+    // switch has finished.
+    const next: Theme = currentTheme() === "dark" ? "light" : "dark";
+    return switchTheme(next);
+  });
+}
+
+function ModeIcon({ mode }: { mode: Theme }) {
   const common = {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -118,14 +108,6 @@ function ModeIcon({ mode }: { mode: ThemeMode }) {
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
-  if (mode === "system") {
-    return (
-      <svg {...common} className="theme-mode-icon size-4" data-mode="system">
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4" />
-      </svg>
-    );
-  }
   if (mode === "light") {
     return (
       <svg {...common} className="theme-mode-icon size-4" data-mode="light">
@@ -141,7 +123,7 @@ function ModeIcon({ mode }: { mode: ThemeMode }) {
   );
 }
 
-function MenuItemIcon({ mode }: { mode: ThemeMode }) {
+function MenuItemIcon({ mode }: { mode: Theme }) {
   return (
     <span className="inline-flex size-4 items-center justify-center [&>svg]:!block">
       <ModeIcon mode={mode} />
@@ -149,28 +131,24 @@ function MenuItemIcon({ mode }: { mode: ThemeMode }) {
   );
 }
 
-// Reusable theme menu with three modes: System, Light and Dark. The button icon
-// shows the current mode through CSS based on <html data-theme-mode>, so it is
-// correct on first paint without waiting for hydration. While the mode is
-// System, operating system theme changes are followed live with the same wipe.
+// Reusable theme menu with two themes: Light and Dark. The button icon shows
+// the current theme through CSS based on <html data-theme-mode>, so it is
+// correct on first paint without waiting for hydration.
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<ThemeMode | null>(null);
+  const [mode, setMode] = useState<Theme | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const menuId = useId();
 
-  // Keep <html data-theme-mode> and the saved mode in sync, and follow OS
-  // changes while in system mode.
+  // Keep the button label in sync with <html data-theme-mode>.
   useEffect(() => {
     const root = document.documentElement;
-    const initial = storedMode();
-    root.dataset.themeMode = initial;
-    // Name the current mode for assistive tech without a hydration mismatch:
+    // Name the current theme for assistive tech without a hydration mismatch:
     // the server renders the generic "Theme" label.
     const syncLabel = () => {
-      const m = root.dataset.themeMode ?? "system";
+      const m = root.dataset.themeMode === "dark" ? "dark" : "light";
       const text = "Theme: " + m.charAt(0).toUpperCase() + m.slice(1);
       buttonRef.current?.setAttribute("aria-label", text);
       buttonRef.current?.setAttribute("title", text);
@@ -178,23 +156,13 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     syncLabel();
     const observer = new MutationObserver(syncLabel);
     observer.observe(root, { attributes: true, attributeFilter: ["data-theme-mode"] });
-
-    const mq = darkQuery();
-    const onSystemChange = () => {
-      if (storedMode() !== "system") return;
-      void enqueue(() => switchMode("system"));
-    };
-    mq.addEventListener("change", onSystemChange);
-    return () => {
-      mq.removeEventListener("change", onSystemChange);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   // React resets the server-rendered "Theme" label whenever the button
-  // re-renders (e.g. opening the menu), so restore the mode name after renders.
+  // re-renders (e.g. opening the menu), so restore the theme name after renders.
   useEffect(() => {
-    const m = document.documentElement.dataset.themeMode ?? "system";
+    const m = document.documentElement.dataset.themeMode === "dark" ? "dark" : "light";
     const text = "Theme: " + m.charAt(0).toUpperCase() + m.slice(1);
     buttonRef.current?.setAttribute("aria-label", text);
     buttonRef.current?.setAttribute("title", text);
@@ -213,20 +181,20 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   // Focus the selected item when the menu opens.
   useEffect(() => {
     if (!open) return;
-    const i = Math.max(0, MODES.findIndex((m) => m.mode === storedMode()));
+    const i = Math.max(0, THEMES.findIndex((m) => m.theme === currentTheme()));
     itemRefs.current[i]?.focus();
   }, [open]);
 
   function toggleOpen() {
-    setMode(storedMode());
+    setMode(currentTheme());
     setOpen((o) => !o);
   }
 
-  function choose(next: ThemeMode) {
+  function choose(next: Theme) {
     setMode(next);
     setOpen(false);
     buttonRef.current?.focus();
-    void enqueue(() => switchMode(next));
+    void enqueue(() => switchTheme(next));
   }
 
   function onMenuKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -262,7 +230,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) {
             e.preventDefault();
-            setMode(storedMode());
+            setMode(currentTheme());
             setOpen(true);
           }
         }}
@@ -271,9 +239,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         title="Theme"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25 dark:hover:text-white dark:focus-visible:outline-white"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25 dark:hover:text-white dark:focus-visible:outline-white"
       >
-        <ModeIcon mode="system" />
         <ModeIcon mode="light" />
         <ModeIcon mode="dark" />
       </button>
@@ -286,7 +253,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
           onKeyDown={onMenuKeyDown}
           className="absolute right-0 top-full z-50 mt-2 w-36 rounded-lg border border-neutral-200 bg-white p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.18)] dark:border-white/10 dark:bg-[#111213] dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]"
         >
-          {MODES.map(({ mode: m, label: itemLabel }, i) => {
+          {THEMES.map(({ theme: m, label: itemLabel }, i) => {
             const checked = mode === m;
             return (
               <button
