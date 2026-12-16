@@ -1,5 +1,8 @@
 // Unpack mark: an open box with an upward arrow, redrawn as a vector from the
 // recolored Unpack logo preview. Box outline is currentColor, arrow is emerald.
+// The tile and its outline follow the theme via CSS variables (app/globals.css):
+// near-black on light backgrounds, slightly lifted with a faint light outline in
+// dark mode so the tile stays visible on the near-black page.
 export function UnpackLogo({ className = "size-6" }: { className?: string }) {
   return (
     <svg
@@ -10,7 +13,16 @@ export function UnpackLogo({ className = "size-6" }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <rect width="64" height="64" rx="15" fill="#0a0a0a" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="62.5"
+        height="62.5"
+        rx="14.5"
+        fill="var(--logo-tile, #0a0a0a)"
+        stroke="var(--logo-tile-stroke, transparent)"
+        strokeWidth="1.5"
+      />
       <g stroke="currentColor" strokeWidth="2.4">
         <path d="M14 27.5 24 22l10 5.5-10 5.5z" />
         <path d="M30 27.5 40 22l10 5.5-10 5.5z" />
