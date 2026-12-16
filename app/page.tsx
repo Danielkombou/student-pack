@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GitHubIcon } from "@/components/github-icon";
+import { UnpackLogo } from "@/components/unpack-logo";
 
 const features = [
   {
@@ -44,8 +45,8 @@ function DashboardPreview() {
     >
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2 text-xs font-semibold text-white sm:text-sm">
-          <span className="inline-block size-3.5 rounded-[4px] bg-white" />
-          Student Pack
+          <UnpackLogo className="size-5 text-white" />
+          Unpack
         </div>
         <span className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-neutral-400">
           Sign out
@@ -138,8 +139,8 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-[#fbfbfb] text-neutral-900">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
-          <span className="inline-block size-4 rounded-[4px] bg-neutral-900" />
-          Student Pack
+          <UnpackLogo className="size-6 text-white" />
+          Unpack
         </Link>
         <nav className="flex items-center gap-5 text-sm text-neutral-600">
           <a href="#features" className="hidden hover:text-neutral-900 sm:inline">
@@ -163,7 +164,7 @@ export default function Home() {
             Every student offer you&apos;re eligible for, in one calm place.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-            Student Pack helps you discover, filter, and keep track of the developer
+            Unpack helps you discover, filter, and keep track of the developer
             benefits that come with your student status.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -200,8 +201,8 @@ export default function Home() {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-neutral-500">
         <span className="flex items-center gap-2">
-          <span className="inline-block size-3 rounded-[3px] bg-neutral-400" />
-          Student Pack
+          <UnpackLogo className="size-5 text-white" />
+          Unpack
         </span>
         <span>An independent project, not affiliated with GitHub.</span>
       </footer>
