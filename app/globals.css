@@ -99,15 +99,14 @@ html[data-theme-transition="fade"]::view-transition-old(root) {
   }
 }
 
-/* Three-mode theme menu (components/theme-toggle.tsx). The button icon shows
-   the selected mode from <html data-theme-mode>, set before paint by the
-   inline script in app/layout.tsx. A missing mode means system. */
+/* Light/dark theme menu (components/theme-toggle.tsx). The button icon shows
+   the selected theme from <html data-theme-mode>, set before paint by the
+   inline script in app/layout.tsx. A missing theme means light. */
 .theme-mode-icon {
   display: none;
 }
 
-html:not([data-theme-mode]) .theme-mode-icon[data-mode="system"],
-html[data-theme-mode="system"] .theme-mode-icon[data-mode="system"],
+html:not([data-theme-mode]) .theme-mode-icon[data-mode="light"],
 html[data-theme-mode="light"] .theme-mode-icon[data-mode="light"],
 html[data-theme-mode="dark"] .theme-mode-icon[data-mode="dark"] {
   display: block;
