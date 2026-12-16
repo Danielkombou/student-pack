@@ -78,3 +78,37 @@ html[data-theme-transition="fade"]::view-transition-new(root) {
 html[data-theme-transition="fade"]::view-transition-old(root) {
   opacity: calc(1 - var(--theme-wipe, 0));
 }
+
+/* Content entrance reveals (components/motion-reveal.tsx). Framer Motion
+   renders the hidden start state on the server; these rules keep the content
+   visible when it cannot animate it in. */
+
+/* No JavaScript: show revealed content as-is. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Reduced motion: content appears without motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Three-mode theme menu (components/theme-toggle.tsx). The button icon shows
+   the selected mode from <html data-theme-mode>, set before paint by the
+   inline script in app/layout.tsx. A missing mode means system. */
+.theme-mode-icon {
+  display: none;
+}
+
+html:not([data-theme-mode]) .theme-mode-icon[data-mode="system"],
+html[data-theme-mode="system"] .theme-mode-icon[data-mode="system"],
+html[data-theme-mode="light"] .theme-mode-icon[data-mode="light"],
+html[data-theme-mode="dark"] .theme-mode-icon[data-mode="dark"] {
+  display: block;
+}

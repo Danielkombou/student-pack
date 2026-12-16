@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GitHubIcon } from "@/components/github-icon";
+import { RevealGroup, RevealItem, RevealOnScroll } from "@/components/motion-reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
 
@@ -159,31 +160,33 @@ export default function Home() {
 
       <main className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24">
-          <p className="mb-6 inline-flex rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-neutral-400">
-            Built for students with the GitHub Student Developer Pack
-          </p>
-          <h1 className="max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
-            Every student offer you&apos;re eligible for, in one calm place.
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg dark:text-neutral-400">
-            Unpack helps you discover, filter, and keep track of the developer
-            benefits that come with your student status.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
-            >
-              <GitHubIcon className="size-4" />
-              Connect GitHub
-            </Link>
-            <a
-              href="#features"
-              className="rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-300 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25"
-            >
-              See how it works
-            </a>
-          </div>
+          <RevealGroup>
+            <RevealItem as="p" className="mb-6 inline-flex rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-neutral-400">
+              Built for students with the GitHub Student Developer Pack
+            </RevealItem>
+            <RevealItem as="h1" className="max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
+              Every student offer you&apos;re eligible for, in one calm place.
+            </RevealItem>
+            <RevealItem as="p" className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg dark:text-neutral-400">
+              Unpack helps you discover, filter, and keep track of the developer
+              benefits that come with your student status.
+            </RevealItem>
+            <RevealItem className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+              >
+                <GitHubIcon className="size-4" />
+                Connect GitHub
+              </Link>
+              <a
+                href="#features"
+                className="rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-300 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25"
+              >
+                See how it works
+              </a>
+            </RevealItem>
+          </RevealGroup>
 
           <DashboardPreview />
         </section>
@@ -191,11 +194,11 @@ export default function Home() {
         <section id="features" className="border-t border-neutral-200 bg-white dark:border-white/[0.06] dark:bg-[#0a0a0a]">
           <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-3 sm:py-20">
             {features.map((f, i) => (
-              <div key={f.title}>
+              <RevealOnScroll key={f.title} delay={i * 0.1}>
                 <p className="font-mono text-xs text-neutral-400">0{i + 1}</p>
                 <h2 className="mt-3 text-base font-semibold">{f.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{f.body}</p>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
         </section>
