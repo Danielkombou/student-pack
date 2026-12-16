@@ -42,10 +42,6 @@ export default async function LoginPage() {
 
   return (
     <div className="dark flex min-h-screen flex-col bg-[#0a0a0a] text-neutral-100 [color-scheme:dark]">
-      <p className="border-b border-white/10 px-4 py-2 text-center text-xs text-neutral-400">
-        Development preview. Signing in with GitHub creates your Student Pack session only.
-      </p>
-
       <div className="grid flex-1 lg:grid-cols-2">
         <aside className="relative hidden overflow-hidden border-r border-white/10 lg:block">
           <Link
@@ -68,7 +64,14 @@ export default async function LoginPage() {
         <main className="relative flex items-center justify-center px-6 py-16">
           <Link
             href="/"
-            className="absolute left-6 top-6 inline-flex items-center gap-1.5 text-sm text-neutral-300 hover:text-white lg:left-8 lg:top-8"
+            className="absolute left-6 top-6 inline-flex items-center gap-2 text-sm font-semibold lg:hidden"
+          >
+            <span className="inline-block size-4 rounded-[4px] bg-white" />
+            Student Pack
+          </Link>
+          <Link
+            href="/"
+            className="absolute right-6 top-6 inline-flex items-center gap-1.5 text-sm text-neutral-300 hover:text-white lg:left-8 lg:right-auto lg:top-8"
           >
             <span aria-hidden="true">&lsaquo;</span> Home
           </Link>
@@ -96,15 +99,7 @@ export default async function LoginPage() {
             </form>
 
             <p className="mt-5 text-xs text-neutral-500">
-              By continuing, you agree to our{" "}
-              <a href="#" className="text-neutral-300 underline-offset-2 hover:underline">
-                Terms of Service
-              </a>{" "}
-              and{" "}
-              <a href="#" className="text-neutral-300 underline-offset-2 hover:underline">
-                Privacy Policy
-              </a>
-              .
+              We only read your GitHub profile and email. No repository access is requested.
             </p>
           </div>
         </main>
