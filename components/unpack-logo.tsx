@@ -1,29 +1,21 @@
-// Unpack mark: an open box with an upward arrow, redrawn as a vector from the
-// recolored Unpack logo preview. Box outline is currentColor, arrow is emerald.
-// The tile and its outline follow the theme via CSS variables (app/globals.css):
-// near-black on light backgrounds, slightly lifted with a faint light outline in
-// dark mode so the tile stays visible on the near-black page.
+// Unpack mark: Designer's monochrome glyph redesign, the open box and upward
+// arrow with no tile. Drawn with currentColor so it follows the text colour:
+// near-black #0a0a0a in light mode and #fafafa in dark mode.
 export function UnpackLogo({ className = "size-6" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
       aria-hidden="true"
-      className={className}
+      className={`text-[#0a0a0a] dark:text-[#fafafa] ${className}`}
       fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
     >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="62.5"
-        height="62.5"
-        rx="14.5"
-        fill="var(--logo-tile, #0a0a0a)"
-        stroke="var(--logo-tile-stroke, transparent)"
-        strokeWidth="1.5"
-      />
-      <g stroke="currentColor" strokeWidth="2.4">
+      <g
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      >
         <path d="M14 27.5 24 22l10 5.5-10 5.5z" />
         <path d="M30 27.5 40 22l10 5.5-10 5.5z" />
         <path d="M18 33v13l14 7V40" />
@@ -33,10 +25,17 @@ export function UnpackLogo({ className = "size-6" }: { className?: string }) {
       </g>
       <path
         d="M32 9v25"
-        stroke="#34d399"
-        strokeWidth="4.2"
+        stroke="currentColor"
+        strokeWidth="4.0"
+        strokeLinecap="round"
       />
-      <path d="M24.5 17 32 8.5 39.5 17" stroke="#34d399" strokeWidth="4.2" />
+      <path
+        d="M24.5 17 32 8.5 39.5 17"
+        stroke="currentColor"
+        strokeWidth="4.0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
