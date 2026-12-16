@@ -16,3 +16,5 @@ Standing rules for anyone working on this project.
 9. Commit messages: use descriptive messages in the conventional format already in use, for example "feat(login): ..." or "fix(dashboard): ...". Keep one logical change per commit.
 10. Branch names: name feature branches like feat/short-description.
 11. UI guideline, theme switching: theme switches use Framer Motion for a soft diagonal wipe from one top corner to the opposite bottom corner, with smooth easing, and respect reduced motion (prefers-reduced-motion) with a simple fade or no animation.
+
+12. UI guideline, content motion: content animations should be soft entrance reveals and subtle hovers, consistent with the Linear style, and respect reduced motion (prefers-reduced-motion).
