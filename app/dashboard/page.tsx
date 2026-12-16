@@ -28,6 +28,9 @@ const offers = [
 export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user) redirect("/login");
+  // Offers are only for verified students: signed-in users who haven't passed
+  // the university email check are sent to the verification step.
+  if (session.user.verificationResult !== "verified") redirect("/verify");
 
   const claimed = offers.filter((o) => o.claimed).length;
 
