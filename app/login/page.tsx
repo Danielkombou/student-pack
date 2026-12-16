@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signIn } from "@/auth";
 import { GitHubIcon } from "@/components/github-icon";
+import { UnpackLogo } from "@/components/unpack-logo";
 
 // Decorative flowing lines for the left panel, drawn as inline SVG.
 function FlowingLines() {
@@ -48,8 +49,8 @@ export default async function LoginPage() {
             href="/"
             className="absolute left-8 top-8 z-10 flex items-center gap-2 text-lg font-semibold"
           >
-            <span className="inline-block size-5 rounded-[5px] bg-white" />
-            Student Pack
+            <UnpackLogo className="size-7 text-white" />
+            Unpack
           </Link>
           <FlowingLines />
           <div className="absolute inset-x-0 bottom-0 p-10">
@@ -57,7 +58,7 @@ export default async function LoginPage() {
               Every student offer you&apos;re eligible for, opened up in one place, so
               nothing gets missed.
             </p>
-            <p className="mt-4 text-sm text-white/40">Student Pack</p>
+            <p className="mt-4 text-sm text-white/40">Unpack</p>
           </div>
         </aside>
 
@@ -66,8 +67,8 @@ export default async function LoginPage() {
             href="/"
             className="absolute left-6 top-6 inline-flex items-center gap-2 text-sm font-semibold lg:hidden"
           >
-            <span className="inline-block size-4 rounded-[4px] bg-white" />
-            Student Pack
+            <UnpackLogo className="size-6 text-white" />
+            Unpack
           </Link>
           <Link
             href="/"
