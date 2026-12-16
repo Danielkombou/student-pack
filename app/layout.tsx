@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeShortcut } from "@/components/theme-shortcut";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-neutral-900 dark:bg-[#08090a] dark:text-neutral-200">
+        <ThemeShortcut />
         {children}
       </body>
     </html>
