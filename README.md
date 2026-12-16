@@ -54,4 +54,4 @@ Open <http://localhost:3000>.
 
 - GitHub does not currently expose a user's student status through its public
   API, so the eligibility check needs a separate approach before launch.
-- Student Pack is an independent project and is not affiliated with GitHub.
+- Unpack is an independent project and is not affiliated with GitHub.
