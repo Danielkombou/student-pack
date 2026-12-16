@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Student Pack — your student developer offers, in one place",
+  title: "Unpack — your student developer offers, in one place",
   description:
     "Connect GitHub and see the student developer offers you're eligible for, with a simple way to track what you've claimed.",
 };
