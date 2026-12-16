@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
+import { UnpackLogo } from "@/components/unpack-logo";
 
 const categories = [
   "All offers",
@@ -34,8 +35,8 @@ export default async function DashboardPage() {
       <header className="border-b border-white/[0.06]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
-            <span className="inline-block size-4 rounded-[4px] bg-white" />
-            Student Pack
+            <UnpackLogo className="size-6 text-white" />
+            Unpack
           </Link>
           <div className="flex items-center gap-4 text-sm text-neutral-400">
             <span className="hidden sm:inline">
