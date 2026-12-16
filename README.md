@@ -1,6 +1,5 @@
 # Unpack
 
-
 Unpack helps students get the most value from the GitHub Student Developer Pack.
 
 ![Unpack landing page](docs/unpack-landing.png)
