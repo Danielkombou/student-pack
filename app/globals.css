@@ -10,24 +10,18 @@
   --font-serif: var(--font-instrument-serif);
 }
 
-/* Unpack logo tile and outline. The emerald arrow stays #34d399 in both modes. */
 :root {
   color-scheme: light;
-  --logo-tile: #0a0a0a;
-  --logo-tile-stroke: transparent;
 }
 
 .dark {
   color-scheme: dark;
-  /* Lift the near-black tile slightly and outline it so it stays visible on
-     the near-black dark backgrounds. */
-  --logo-tile: #17181a;
-  --logo-tile-stroke: rgb(255 255 255 / 0.14);
 }
 
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
 /* Theme switch transitions (driven by components/theme-toggle.tsx through the
    View Transitions API). --theme-wipe runs 0 -> 1, animated by Framer Motion. */
 
