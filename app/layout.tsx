@@ -24,13 +24,21 @@ export const metadata: Metadata = {
     "Connect GitHub and see the student developer offers you're eligible for, with a simple way to track what you've claimed.",
 };
 
+// Runs before paint so the stored theme (or the system preference when nothing
+// is stored) is applied without a flash of the wrong theme.
+const themeScript = `(function(){try{var t=localStorage.getItem("unpack-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var d=document.documentElement;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-900">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-neutral-900 dark:bg-[#08090a] dark:text-neutral-200">
         {children}
       </body>
     </html>
