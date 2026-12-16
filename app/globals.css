@@ -28,3 +28,59 @@
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+/* Theme switch transitions (driven by components/theme-toggle.tsx through the
+   View Transitions API). --theme-wipe runs 0 -> 1, animated by Framer Motion. */
+
+/* Keep the snapshots for as long as the Framer Motion animation runs. The
+   easing itself comes from Framer Motion via --theme-wipe. */
+@keyframes theme-transition-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-theme-transition]::view-transition-group(root) {
+  animation-duration: 1s;
+}
+
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-transition-hold 1s linear both;
+}
+
+html[data-theme-transition]::view-transition-old(root) {
+  z-index: 0;
+}
+
+html[data-theme-transition]::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Soft diagonal wipe from the top-left corner to the bottom-right corner.
+   The gradient runs along that diagonal; its feathered edge moves with
+   --theme-wipe, starting fully hidden and ending fully revealed. */
+html[data-theme-transition="wipe"]::view-transition-new(root) {
+  -webkit-mask-image: linear-gradient(
+    to bottom right,
+    #000 calc(var(--theme-wipe, 0) * 140% - 20%),
+    transparent calc(var(--theme-wipe, 0) * 140%)
+  );
+  mask-image: linear-gradient(
+    to bottom right,
+    #000 calc(var(--theme-wipe, 0) * 140% - 20%),
+    transparent calc(var(--theme-wipe, 0) * 140%)
+  );
+}
+
+/* Reduced motion: simple cross-fade. */
+html[data-theme-transition="fade"]::view-transition-new(root) {
+  opacity: var(--theme-wipe, 0);
+}
+
+html[data-theme-transition="fade"]::view-transition-old(root) {
+  opacity: calc(1 - var(--theme-wipe, 0));
+}
