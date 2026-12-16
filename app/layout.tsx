@@ -18,7 +18,16 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
+// Link previews need an absolute image URL. On Vercel, use the deployment host
+// so the Unpack preview image is not resolved against localhost.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Unpack — your student developer offers, in one place",
   description:
     "Connect GitHub and see the student developer offers you're eligible for, with a simple way to track what you've claimed.",
