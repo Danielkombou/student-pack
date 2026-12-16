@@ -1,11 +1,14 @@
-# student-pack
+# Unpack
 
-Student pack claim platform (working name). A student signs in with GitHub, and
-It shows the student developer offers they are eligible for, with filters and
-a way to track which offers are already claimed.
+Unpack helps students get the most value from the GitHub Student Developer Pack.
 
-> Status: early scaffold. The landing page, login page and dashboard are
-> placeholders. The student-status check and the offer catalog are not wired in yet.
+## Why I built it
+
+I ran a short survey of students about the GitHub Student Developer Pack. 8 of 9 had heard of the pack, but only 2 of 9 actually had it. Most students know these benefits exist, yet they never get to use them, and even students who have the pack often miss offers or find them too late.
+
+Unpack is my answer to that gap. The goal is a one-page claim flow that takes a student from knowing about the pack to having it, then shows the offers they're eligible for in one place, with a simple way to track which ones they've claimed.
+
+> Status: early scaffold. The landing page, login page and dashboard are in place. The student-status check and the offer catalog are not wired in yet.
 
 ## Stack
 
@@ -45,10 +48,10 @@ Open <http://localhost:3000>.
 
 ## Scripts
 
-- `pnpm dev` — start the dev server
-- `pnpm build` — production build
-- `pnpm start` — serve the production build
-- `pnpm lint` — run ESLint
+- `pnpm dev`: start the dev server
+- `pnpm build`: production build
+- `pnpm start`: serve the production build
+- `pnpm lint`: run ESLint
 
 ## Notes
 
