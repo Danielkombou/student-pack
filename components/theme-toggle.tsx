@@ -271,7 +271,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         title="Theme"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25 dark:hover:text-white dark:focus-visible:outline-white"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-white/10 dark:bg-transparent dark:text-neutral-300 dark:hover:border-white/25 dark:hover:text-white dark:focus-visible:outline-white"
       >
         <ModeIcon mode="system" />
         <ModeIcon mode="light" />
