@@ -2,6 +2,10 @@
 
 Unpack helps students get the most value from the GitHub Student Developer Pack.
 
+![Unpack landing page](docs/unpack-landing.png)
+
+Unpack landing page
+
 ## Why I built it
 
 I ran a short survey of students about the GitHub Student Developer Pack. 8 of 9 had heard of the pack, but only 2 of 9 actually had it. Most students know these benefits exist, yet they never get to use them, and even students who have the pack often miss offers or find them too late.
