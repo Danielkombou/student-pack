@@ -78,3 +78,23 @@ html[data-theme-transition="fade"]::view-transition-new(root) {
 html[data-theme-transition="fade"]::view-transition-old(root) {
   opacity: calc(1 - var(--theme-wipe, 0));
 }
+
+/* Content entrance reveals (components/motion-reveal.tsx). Framer Motion
+   renders the hidden start state on the server; these rules keep the content
+   visible when it cannot animate it in. */
+
+/* No JavaScript: show revealed content as-is. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Reduced motion: content appears without motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
