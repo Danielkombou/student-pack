@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
-import { OfferCard } from "@/components/dashboard-motion";
+import { OfferCard, SidebarItem } from "@/components/dashboard-motion";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
 
@@ -74,14 +74,9 @@ export default async function DashboardPage() {
           <aside>
             <nav className="flex flex-row flex-wrap gap-1 lg:flex-col">
               {categories.map((c, i) => (
-                <span
-                  key={c}
-                  className={`rounded-md px-3 py-1.5 text-sm ${
-                    i === 0 ? "bg-neutral-900/[0.05] text-neutral-900 dark:bg-white/[0.06] dark:text-white" : "text-neutral-500 dark:text-neutral-400"
-                  }`}
-                >
+                <SidebarItem key={c} active={i === 0}>
                   {c}
-                </span>
+                </SidebarItem>
               ))}
             </nav>
           </aside>
