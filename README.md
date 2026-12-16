@@ -6,6 +6,8 @@ Unpack helps students get the most value from the GitHub Student Developer Pack.
 
 I ran a short survey of students about the GitHub Student Developer Pack. 8 of 9 had heard of the pack, but only 2 of 9 actually had it. Most students know these benefits exist, yet they never get to use them, and even students who have the pack often miss offers or find them too late.
 
+I ran into this problem myself. The GitHub Student Developer Pack has so many offers that I felt overwhelmed and didn't know which ones to try. Thinking it over, I realized other students probably feel the same way, and that realization is part of why I built Unpack.
+
 Unpack is my answer to that gap. The goal is a one-page claim flow that takes a student from knowing about the pack to having it, then shows the offers they're eligible for in one place, with a simple way to track which ones they've claimed.
 
 > Status: early scaffold. The landing page, login page and dashboard are in place. The student-status check and the offer catalog are not wired in yet.
