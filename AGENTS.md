@@ -11,7 +11,8 @@ Standing rules for anyone working on this project.
 4. DevLead, WebSmith, and Designer all report to the manager.
 5. The brand is Unpack. Use the Unpack logo recolored to the project accent: emerald green (emerald-400/emerald-500) on near-black #08090a.
 6. The repository may be public, and Daniel can switch it to private at any time.
-7. Student verification: the intended flow is to check the student's status through GitHub when they connect, with no human verification step. Note: as of Dec 16, 2026, GitHub's public API does not expose a student-status field. How the platform decides who is a student is still waiting on Daniel's decision, so don't build this step until he decides.
+7. Student verification: after GitHub sign-in, the student provides a university email, and Unpack verifies it by matching the domain against a configurable allowlist of university domains. Note: as of Dec 16, 2026, GitHub's public API does not expose a student-status field.
 8. Pull requests: every change beyond trivial fixes (typos, formatting) goes through a pull request instead of being committed directly to main. A pull request needs Daniel's review and sign-off before it is merged.
 9. Commit messages: use descriptive messages in the conventional format already in use, for example "feat(login): ..." or "fix(dashboard): ...". Keep one logical change per commit.
 10. Branch names: name feature branches like feat/short-description.
+11. UI guideline, theme switching: theme switches use Framer Motion for a soft diagonal wipe from one top corner to the opposite bottom corner, with smooth easing, and respect reduced motion (prefers-reduced-motion) with a simple fade or no animation.
