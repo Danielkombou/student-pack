@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
+import { OfferCard } from "@/components/dashboard-motion";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
 
@@ -109,9 +110,9 @@ export default async function DashboardPage() {
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {offers.map((o) => (
-                <article
+                <OfferCard
                   key={o.name}
-                  className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-white/[0.07] dark:bg-white/[0.02]"
+                  className="rounded-xl border border-neutral-200 bg-white p-5 transition-[border-color,box-shadow] duration-300 hover:border-neutral-300 hover:shadow-[0_12px_30px_-18px_rgba(0,0,0,0.25)] motion-reduce:transition-none dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-white/[0.14] dark:hover:shadow-[0_12px_30px_-18px_rgba(0,0,0,0.8)]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -136,7 +137,7 @@ export default async function DashboardPage() {
                   <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                     Short description of what this student offer includes.
                   </p>
-                </article>
+                </OfferCard>
               ))}
             </div>
           </section>
