@@ -46,7 +46,7 @@ function DashboardPreview() {
     >
       <div className="flex items-center justify-between border-b border-neutral-200 px-4 dark:border-white/[0.06] py-3 sm:px-6">
         <div className="flex items-center gap-2 text-xs font-semibold text-neutral-900 sm:text-sm dark:text-white">
-          <UnpackLogo className="size-5 text-white" />
+          <UnpackLogo className="size-5" />
           Unpack
         </div>
         <span className="rounded-full border border-neutral-200 px-2.5 py-0.5 text-[11px] text-neutral-500 dark:border-white/10 dark:text-neutral-400">
@@ -140,7 +140,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-[#fbfbfb] text-neutral-900 dark:bg-[#08090a] dark:text-neutral-100">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
-          <UnpackLogo className="size-6 text-white" />
+          <UnpackLogo className="size-6" />
           Unpack
         </Link>
         <nav className="flex items-center gap-3 text-sm text-neutral-600 sm:gap-5 dark:text-neutral-400">
@@ -203,7 +203,7 @@ export default function Home() {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-neutral-500">
         <span className="flex items-center gap-2">
-          <UnpackLogo className="size-5 text-white" />
+          <UnpackLogo className="size-5" />
           Unpack
         </span>
         <span>An independent project, not affiliated with GitHub.</span>

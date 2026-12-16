@@ -36,7 +36,7 @@ export default async function DashboardPage() {
       <header className="border-b border-neutral-200 dark:border-white/[0.06]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
-            <UnpackLogo className="size-6 text-white" />
+            <UnpackLogo className="size-6" />
             Unpack
           </Link>
           <div className="flex items-center gap-3 text-sm text-neutral-600 sm:gap-4 dark:text-neutral-400">

@@ -50,7 +50,7 @@ export default async function LoginPage() {
             href="/"
             className="absolute left-8 top-8 z-10 flex items-center gap-2 text-lg font-semibold"
           >
-            <UnpackLogo className="size-7 text-white" />
+            <UnpackLogo className="size-7" />
             Unpack
           </Link>
           <FlowingLines />
@@ -68,7 +68,7 @@ export default async function LoginPage() {
             href="/"
             className="absolute left-6 top-6 inline-flex items-center gap-2 text-sm font-semibold lg:hidden"
           >
-            <UnpackLogo className="size-6 text-white" />
+            <UnpackLogo className="size-6" />
             Unpack
           </Link>
           <div className="absolute right-6 top-6 flex items-center gap-4 lg:left-8 lg:right-6 lg:top-8 lg:justify-between">
