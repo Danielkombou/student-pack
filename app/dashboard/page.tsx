@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
 
 const categories = [
@@ -31,14 +32,14 @@ export default async function DashboardPage() {
   const claimed = offers.filter((o) => o.claimed).length;
 
   return (
-    <div className="min-h-screen bg-[#08090a] text-neutral-200 [color-scheme:dark]">
-      <header className="border-b border-white/[0.06]">
+    <div className="min-h-screen bg-[#fbfbfb] text-neutral-800 dark:bg-[#08090a] dark:text-neutral-200">
+      <header className="border-b border-neutral-200 dark:border-white/[0.06]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-neutral-900 dark:text-white">
             <UnpackLogo className="size-6 text-white" />
             Unpack
           </Link>
-          <div className="flex items-center gap-4 text-sm text-neutral-400">
+          <div className="flex items-center gap-3 text-sm text-neutral-600 sm:gap-4 dark:text-neutral-400">
             <span className="hidden sm:inline">
               {session.user.name ?? session.user.email ?? "Student"}
             </span>
@@ -50,18 +51,19 @@ export default async function DashboardPage() {
             >
               <button
                 type="submit"
-                className="rounded-full border border-white/10 px-3 py-1 text-xs hover:border-white/25 hover:text-white"
+                className="rounded-full border border-neutral-200 px-3 py-1 text-xs hover:border-neutral-300 hover:text-neutral-900 dark:border-white/10 dark:hover:border-white/25 dark:hover:text-white"
               >
                 Sign out
               </button>
             </form>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-14">
         <div className="text-center">
-          <h1 className="text-4xl font-semibold tracking-tight text-white">Your offers</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">Your offers</h1>
           <p className="mt-3 text-sm text-neutral-500">
             {claimed} of {offers.length} placeholder offers marked as claimed
           </p>
@@ -74,7 +76,7 @@ export default async function DashboardPage() {
                 <span
                   key={c}
                   className={`rounded-md px-3 py-1.5 text-sm ${
-                    i === 0 ? "bg-white/[0.06] text-white" : "text-neutral-400"
+                    i === 0 ? "bg-neutral-900/[0.05] text-neutral-900 dark:bg-white/[0.06] dark:text-white" : "text-neutral-500 dark:text-neutral-400"
                   }`}
                 >
                   {c}
@@ -86,17 +88,17 @@ export default async function DashboardPage() {
           <section>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-medium text-white">All offers</h2>
+                <h2 className="text-sm font-medium text-neutral-900 dark:text-white">All offers</h2>
                 <p className="mt-1 text-sm text-neutral-500">
                   Placeholder cards. The published catalog will load here.
                 </p>
               </div>
-              <div className="flex gap-1 rounded-lg border border-white/[0.08] p-1 text-xs">
+              <div className="flex gap-1 rounded-lg border border-neutral-200 p-1 dark:border-white/[0.08] text-xs">
                 {["All", "Claimed", "Not claimed"].map((f, i) => (
                   <span
                     key={f}
                     className={`rounded-md px-2.5 py-1 ${
-                      i === 0 ? "bg-white/[0.08] text-white" : "text-neutral-400"
+                      i === 0 ? "bg-neutral-900/[0.06] text-neutral-900 dark:bg-white/[0.08] dark:text-white" : "text-neutral-500 dark:text-neutral-400"
                     }`}
                   >
                     {f}
@@ -109,13 +111,13 @@ export default async function DashboardPage() {
               {offers.map((o) => (
                 <article
                   key={o.name}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5"
+                  className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-white/[0.07] dark:bg-white/[0.02]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="size-9 rounded-lg bg-white/10" />
+                      <div className="size-9 rounded-lg bg-neutral-200/70 dark:bg-white/10" />
                       <div>
-                        <h3 className="text-sm font-medium text-white">{o.name}</h3>
+                        <h3 className="text-sm font-medium text-neutral-900 dark:text-white">{o.name}</h3>
                         <p className="text-xs text-neutral-500">
                           {o.by} · {o.category}
                         </p>
@@ -124,14 +126,14 @@ export default async function DashboardPage() {
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] ${
                         o.claimed
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : "border border-white/10 text-neutral-400"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          : "border border-neutral-200 text-neutral-500 dark:border-white/10 dark:text-neutral-400"
                       }`}
                     >
                       {o.claimed ? "Claimed" : "Not claimed"}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                     Short description of what this student offer includes.
                   </p>
                 </article>
