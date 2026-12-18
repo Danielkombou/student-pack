@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth, signIn } from "@/auth";
+import { getCurrentSession } from "@/auth";
+import { continueWithGitHub } from "./actions";
 import { GitHubIcon } from "@/components/github-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
@@ -39,7 +40,7 @@ function FlowingLines() {
 }
 
 export default async function LoginPage() {
-  const session = await auth();
+  const session = await getCurrentSession();
   if (session?.user) redirect("/dashboard");
 
   return (
@@ -91,7 +92,7 @@ export default async function LoginPage() {
               className="mt-8"
               action={async () => {
                 "use server";
-                await signIn("github", { redirectTo: "/dashboard" });
+                await continueWithGitHub();
               }}
             >
               <button
