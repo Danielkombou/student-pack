@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth, signOut } from "@/auth";
+import { getCurrentSession, signOutToHome } from "@/auth";
+import { isUniversityVerified } from "@/lib/university-confirmation";
 import { OfferCard, SidebarItem } from "@/components/dashboard-motion";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UnpackLogo } from "@/components/unpack-logo";
@@ -27,11 +28,12 @@ const offers = [
 ];
 
 export default async function DashboardPage() {
-  const session = await auth();
+  const session = await getCurrentSession();
   if (!session?.user) redirect("/login");
-  // Offers are only for verified students: signed-in users who haven't passed
-  // the university email check are sent to the verification step.
-  if (session.user.verificationResult !== "verified") redirect("/verify");
+  // Offers are only for verified students: signed-in users who haven't opened
+  // the confirmation link sent to their university email go to /verify.
+  // The result is read from the database, so it survives sign-out.
+  if (!(await isUniversityVerified(session.user.id))) redirect("/verify");
 
   const claimed = offers.filter((o) => o.claimed).length;
 
@@ -50,7 +52,7 @@ export default async function DashboardPage() {
             <form
               action={async () => {
                 "use server";
-                await signOut({ redirectTo: "/" });
+                await signOutToHome();
               }}
             >
               <button
