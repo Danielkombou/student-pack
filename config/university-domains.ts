@@ -27,8 +27,9 @@
  * Anything else does not match and the student is not verified.
  *
  * NOTE: a domain match only shows that the address is shaped like a university
- * address. It does not prove the student owns that inbox (no confirmation email
- * is sent).
+ * address. It does not prove the student owns that inbox. Unpack sends a
+ * confirmation link to the address, and the student is verified only after
+ * opening it.
  *
  * This is a starter list, not a complete directory of universities. Add entries
  * as needed, one per line, lower-case, with no "@" and no leading dot.
